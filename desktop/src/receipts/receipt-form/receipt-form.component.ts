@@ -518,6 +518,7 @@ export class ReceiptFormComponent implements OnInit {
         this.originalReceipt()?.amount ?? "",
         [Validators.required],
       ],
+      tax: [this.originalReceipt()?.tax ?? "0"],
       syncAmountWithItems: false,
       categories: this.formBuilder.array(
         this.originalReceipt()?.categories ?? []
@@ -862,6 +863,7 @@ export class ReceiptFormComponent implements OnInit {
     const keysWithDefaults = {
       name: "",
       amount: "0",
+      tax: "0",
       date: "0001-01-01T00:00:00Z",
       paidByUserId: 0,
       status: "",

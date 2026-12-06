@@ -24,10 +24,11 @@ class ExportApi {
   const ExportApi(this._dio, this._serializers);
 
   /// Exports receipts
-  /// This will export individual receipts [SYSTEM USER]
+  /// This will export individual receipts [SYSTEM USER]. Use format CSV for the original zip archive, or QUICKBOOKS, XERO or GENERIC for an accounting-ready CSV.
   ///
   /// Parameters:
   /// * [format] 
+  /// * [currency] - ISO 4217 code written to accounting formats that have a currency column. Defaults to USD.
   /// * [receiptIds] 
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
@@ -40,6 +41,7 @@ class ExportApi {
   /// Throws [DioException] if API call or serialization fails
   Future<Response<Uint8List>> exportReceiptsById({ 
     required ExportFormat format,
+    String? currency = 'USD',
     BuiltList<int>? receiptIds,
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
@@ -75,6 +77,7 @@ class ExportApi {
 
     final _queryParameters = <String, dynamic>{
       r'format': encodeQueryParameter(_serializers, format, const FullType(ExportFormat)),
+      if (currency != null) r'currency': encodeQueryParameter(_serializers, currency, const FullType(String)),
       if (receiptIds != null) r'receiptIds': encodeCollectionQueryParameter<int>(_serializers, receiptIds, const FullType(BuiltList, [FullType(int)]), format: ListFormat.multi,),
     };
 
@@ -116,12 +119,13 @@ class ExportApi {
   }
 
   /// Exports receipts
-  /// This will export all receipts that belong to a group based on a filter [SYSTEM USER]
+  /// This will export all receipts that belong to a group based on a filter [SYSTEM USER]. Use format CSV for the original zip archive, or QUICKBOOKS, XERO or GENERIC for an accounting-ready CSV.
   ///
   /// Parameters:
   /// * [format] 
   /// * [groupId] - Get all receipts that belong to groupId
   /// * [receiptPagedRequestCommand] 
+  /// * [currency] - ISO 4217 code written to accounting formats that have a currency column. Defaults to USD.
   /// * [cancelToken] - A [CancelToken] that can be used to cancel the operation
   /// * [headers] - Can be used to add additional headers to the request
   /// * [extras] - Can be used to add flags to the request
@@ -135,6 +139,7 @@ class ExportApi {
     required ExportFormat format,
     required int groupId,
     required ReceiptPagedRequestCommand receiptPagedRequestCommand,
+    String? currency = 'USD',
     CancelToken? cancelToken,
     Map<String, dynamic>? headers,
     Map<String, dynamic>? extra,
@@ -170,6 +175,7 @@ class ExportApi {
 
     final _queryParameters = <String, dynamic>{
       r'format': encodeQueryParameter(_serializers, format, const FullType(ExportFormat)),
+      if (currency != null) r'currency': encodeQueryParameter(_serializers, currency, const FullType(String)),
     };
 
     dynamic _bodyData;

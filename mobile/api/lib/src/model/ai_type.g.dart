@@ -10,6 +10,7 @@ const AiType _$OPEN_AI_CUSTOM = const AiType._('OPEN_AI_CUSTOM');
 const AiType _$OPEN_AI = const AiType._('OPEN_AI');
 const AiType _$GEMINI = const AiType._('GEMINI');
 const AiType _$OLLAMA = const AiType._('OLLAMA');
+const AiType _$LOCAL_RULES = const AiType._('LOCAL_RULES');
 
 AiType _$valueOf(String name) {
   switch (name) {
@@ -21,6 +22,8 @@ AiType _$valueOf(String name) {
       return _$GEMINI;
     case 'OLLAMA':
       return _$OLLAMA;
+    case 'LOCAL_RULES':
+      return _$LOCAL_RULES;
     default:
       throw ArgumentError(name);
   }
@@ -31,6 +34,7 @@ final BuiltSet<AiType> _$values = BuiltSet<AiType>(const <AiType>[
   _$OPEN_AI,
   _$GEMINI,
   _$OLLAMA,
+  _$LOCAL_RULES,
 ]);
 
 class _$AiTypeMeta {
@@ -39,6 +43,7 @@ class _$AiTypeMeta {
   AiType get OPEN_AI => _$OPEN_AI;
   AiType get GEMINI => _$GEMINI;
   AiType get OLLAMA => _$OLLAMA;
+  AiType get LOCAL_RULES => _$LOCAL_RULES;
   AiType valueOf(String name) => _$valueOf(name);
   BuiltSet<AiType> get values => _$values;
 }
@@ -56,12 +61,14 @@ class _$AiTypeSerializer implements PrimitiveSerializer<AiType> {
     'OPEN_AI': 'OPEN_AI',
     'GEMINI': 'GEMINI',
     'OLLAMA': 'OLLAMA',
+    'LOCAL_RULES': 'LOCAL_RULES',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
     'OPEN_AI_CUSTOM': 'OPEN_AI_CUSTOM',
     'OPEN_AI': 'OPEN_AI',
     'GEMINI': 'GEMINI',
     'OLLAMA': 'OLLAMA',
+    'LOCAL_RULES': 'LOCAL_RULES',
   };
 
   @override

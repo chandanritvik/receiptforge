@@ -21,18 +21,20 @@
       [inputFormControl]="form | formGet: 'description'"
       [readonly]="formConfig.mode | inputReadonly"
     ></app-input>
-    <app-autocomlete
-      label="Prompt"
-      optionValueKey="id"
-      optionDisplayKey="name"
-      optionFilterKey="name"
-      hint="Select a Prompt"
-      [displayWith]="promptDisplayWith.bind(this)"
-      [options]="prompts"
-      [multiple]="false"
-      [readonly]="formConfig.mode | inputReadonly"
-      [inputFormControl]="form | formGet: 'promptId'"
-    ></app-autocomlete>
+    @if ((form | formGet: 'aiType')?.value !== AiType.LocalRules) {
+      <app-autocomlete
+        label="Prompt"
+        optionValueKey="id"
+        optionDisplayKey="name"
+        optionFilterKey="name"
+        hint="Select a Prompt"
+        [displayWith]="promptDisplayWith.bind(this)"
+        [options]="prompts"
+        [multiple]="false"
+        [readonly]="formConfig.mode | inputReadonly"
+        [inputFormControl]="form | formGet: 'promptId'"
+      ></app-autocomlete>
+    }
     <app-select
       label="OCR Engine"
       optionValueKey="value"
@@ -73,24 +75,32 @@
         ></app-input>
       }
 
-      <app-input
-        label="Model"
-        [readonly]="formConfig.mode | inputReadonly"
-        [inputFormControl]="form | formGet: 'model'"
-      ></app-input>
-      <app-checkbox
-        class="ms-4 mb-2 is-vision-model"
-        label="Use Vision?"
-        [readonly]="formConfig.mode | inputReadonly"
-        [inputFormControl]="form | formGet: 'isVisionModel'"
-      ></app-checkbox>
-      <app-checkbox
-        class="ms-4 mb-2"
-        label="Enforce JSON Response Format"
-        helpText="Enforces JSON output from the LLM provider. Disable this if your provider does not support it. Not all providers support this flag."
-        [readonly]="formConfig.mode | inputReadonly"
-        [inputFormControl]="form | formGet: 'enforceJsonResponseFormat'"
-      ></app-checkbox>
+      @if ((form | formGet: 'aiType')?.value !== AiType.LocalRules) {
+        <app-input
+          label="Model"
+          [readonly]="formConfig.mode | inputReadonly"
+          [inputFormControl]="form | formGet: 'model'"
+        ></app-input>
+        <app-checkbox
+          class="ms-4 mb-2 is-vision-model"
+          label="Use Vision?"
+          [readonly]="formConfig.mode | inputReadonly"
+          [inputFormControl]="form | formGet: 'isVisionModel'"
+        ></app-checkbox>
+        <app-checkbox
+          class="ms-4 mb-2"
+          label="Enforce JSON Response Format"
+          helpText="Enforces JSON output from the LLM provider. Disable this if your provider does not support it. Not all providers support this flag."
+          [readonly]="formConfig.mode | inputReadonly"
+          [inputFormControl]="form | formGet: 'enforceJsonResponseFormat'"
+        ></app-checkbox>
+      } @else {
+        <p class="text-muted">
+          Runs <strong>Tesseract OCR</strong> and the built-in rules parser on this
+          server. No API key, network access, or model download is required.
+          Vendor, amount, date and tax are extracted automatically.
+        </p>
+      }
     </div>
   </app-form-section>
   @if (formConfig.mode != FormMode.add) {

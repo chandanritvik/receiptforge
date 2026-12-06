@@ -19,6 +19,8 @@ class AiType extends EnumClass {
   static const AiType GEMINI = _$GEMINI;
   @BuiltValueEnumConst(wireName: r'OLLAMA')
   static const AiType OLLAMA = _$OLLAMA;
+  @BuiltValueEnumConst(wireName: r'LOCAL_RULES')
+  static const AiType LOCAL_RULES = _$LOCAL_RULES;
 
   static Serializer<AiType> get serializer => _$aiTypeSerializer;
 

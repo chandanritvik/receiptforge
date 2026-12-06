@@ -71,7 +71,7 @@ String oidcErrorMessage(String code) {
     case 'unknown_provider':
       return 'That sign-in provider is not available.';
     case 'no_account':
-      return 'No Receipt Wrangler account is linked to that identity. '
+      return 'No ReceiptForge account is linked to that identity. '
           'Sign in and connect it from your profile, or ask an administrator.';
     case 'account_exists':
       return 'An account with that username already exists. Sign in with your '

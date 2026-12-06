@@ -7,11 +7,20 @@ part of 'export_format.dart';
 // **************************************************************************
 
 const ExportFormat _$CSV = const ExportFormat._('CSV');
+const ExportFormat _$QUICKBOOKS = const ExportFormat._('QUICKBOOKS');
+const ExportFormat _$XERO = const ExportFormat._('XERO');
+const ExportFormat _$GENERIC = const ExportFormat._('GENERIC');
 
 ExportFormat _$valueOf(String name) {
   switch (name) {
     case 'CSV':
       return _$CSV;
+    case 'QUICKBOOKS':
+      return _$QUICKBOOKS;
+    case 'XERO':
+      return _$XERO;
+    case 'GENERIC':
+      return _$GENERIC;
     default:
       throw ArgumentError(name);
   }
@@ -20,11 +29,17 @@ ExportFormat _$valueOf(String name) {
 final BuiltSet<ExportFormat> _$values =
     BuiltSet<ExportFormat>(const <ExportFormat>[
   _$CSV,
+  _$QUICKBOOKS,
+  _$XERO,
+  _$GENERIC,
 ]);
 
 class _$ExportFormatMeta {
   const _$ExportFormatMeta();
   ExportFormat get CSV => _$CSV;
+  ExportFormat get QUICKBOOKS => _$QUICKBOOKS;
+  ExportFormat get XERO => _$XERO;
+  ExportFormat get GENERIC => _$GENERIC;
   ExportFormat valueOf(String name) => _$valueOf(name);
   BuiltSet<ExportFormat> get values => _$values;
 }
@@ -39,9 +54,15 @@ Serializer<ExportFormat> _$exportFormatSerializer = _$ExportFormatSerializer();
 class _$ExportFormatSerializer implements PrimitiveSerializer<ExportFormat> {
   static const Map<String, Object> _toWire = const <String, Object>{
     'CSV': 'CSV',
+    'QUICKBOOKS': 'QUICKBOOKS',
+    'XERO': 'XERO',
+    'GENERIC': 'GENERIC',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
     'CSV': 'CSV',
+    'QUICKBOOKS': 'QUICKBOOKS',
+    'XERO': 'XERO',
+    'GENERIC': 'GENERIC',
   };
 
   @override

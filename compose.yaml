@@ -1,0 +1,36 @@
+services:
+  receiptforge:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: receiptforge:latest
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      ENV: prod
+      DB_ENGINE: sqlite
+      DB_FILENAME: wrangler.db
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?set ENCRYPTION_KEY in .env}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    volumes:
+      - receiptforge-data:/app/receipt-wrangler-api/data
+      - receiptforge-sqlite:/app/receipt-wrangler-api/sqlite
+      - receiptforge-logs:/app/receipt-wrangler-api/logs
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - receiptforge-redis:/data
+
+volumes:
+  receiptforge-data:
+  receiptforge-sqlite:
+  receiptforge-logs:
+  receiptforge-redis:

@@ -9,6 +9,7 @@ import 'package:openapi/api.dart';
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **amount** | **String** | Receipt total amount | 
+**tax** | **String** | Tax amount captured on the receipt. Zero when the receipt has no tax or when it was not captured. | [optional] 
 **categories** | [**BuiltList&lt;Category&gt;**](Category.md) | Categories associated to receipt | 
 **comments** | [**BuiltList&lt;Comment&gt;**](Comment.md) | Comments associated to receipt | 
 **customFields** | [**BuiltList&lt;CustomFieldValue&gt;**](CustomFieldValue.md) | Custom fields associated to receipt | 

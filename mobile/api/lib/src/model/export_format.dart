@@ -13,6 +13,12 @@ class ExportFormat extends EnumClass {
 
   @BuiltValueEnumConst(wireName: r'CSV')
   static const ExportFormat CSV = _$CSV;
+  @BuiltValueEnumConst(wireName: r'QUICKBOOKS')
+  static const ExportFormat QUICKBOOKS = _$QUICKBOOKS;
+  @BuiltValueEnumConst(wireName: r'XERO')
+  static const ExportFormat XERO = _$XERO;
+  @BuiltValueEnumConst(wireName: r'GENERIC')
+  static const ExportFormat GENERIC = _$GENERIC;
 
   static Serializer<ExportFormat> get serializer => _$exportFormatSerializer;
 

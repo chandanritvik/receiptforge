@@ -1,8 +1,41 @@
-<app-button
+<button
+  mat-icon-button
   class="me-2"
-  icon="download"
-  matButtonType="iconButton"
-  tooltip="Export all receipts"
   color="accent"
-  (clicked)="exportReceipts()"
-></app-button>
+  matTooltip="Export receipts"
+  aria-label="Export receipts"
+  [matMenuTriggerFor]="exportMenu"
+>
+  <mat-icon>download</mat-icon>
+</button>
+
+<mat-menu #exportMenu="matMenu">
+  <button
+    mat-menu-item
+    (click)="exportReceipts(ExportFormat.Csv)"
+  >
+    <mat-icon>archive</mat-icon>
+    <span>Receipt archive (ZIP)</span>
+  </button>
+  <button
+    mat-menu-item
+    (click)="exportReceipts(ExportFormat.Quickbooks)"
+  >
+    <mat-icon>table_view</mat-icon>
+    <span>QuickBooks Online (CSV)</span>
+  </button>
+  <button
+    mat-menu-item
+    (click)="exportReceipts(ExportFormat.Xero)"
+  >
+    <mat-icon>table_view</mat-icon>
+    <span>Xero bills (CSV)</span>
+  </button>
+  <button
+    mat-menu-item
+    (click)="exportReceipts(ExportFormat.Generic)"
+  >
+    <mat-icon>table_view</mat-icon>
+    <span>Generic journal (CSV)</span>
+  </button>
+</mat-menu>

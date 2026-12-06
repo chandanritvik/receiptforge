@@ -21,6 +21,7 @@ import {
   BulkStatusUpdateCommand,
   Category,
   CustomField,
+  ExportFormat,
   FilterOperation,
   Group,
   GroupsService,
@@ -415,6 +416,8 @@ export class ReceiptsTableComponent implements OnInit, AfterViewInit {
 
   protected readonly Permission = Permission;
 
+  protected readonly ExportFormat = ExportFormat;
+
   public ngOnInit(): void {
     this.groupId = this.store
       .selectSnapshot(GroupState.selectedGroupId)
@@ -800,8 +803,8 @@ export class ReceiptsTableComponent implements OnInit, AfterViewInit {
       .subscribe();
   }
 
-  public exportAllReceipts(): void {
-    this.receiptExportService.exportReceiptsFromFilter(this.groupId, this.filter());
+  public exportAllReceipts(format: ExportFormat = ExportFormat.Csv): void {
+    this.receiptExportService.exportReceiptsFromFilter(this.groupId, this.filter(), format);
   }
 
   public resetFilterButtonClicked(): void {
@@ -1146,8 +1149,7 @@ export class ReceiptsTableComponent implements OnInit, AfterViewInit {
       .subscribe();
   }
 
-  public exportSelectedReceipts(): void {
-    const receiptIds = this.dataSource().data.map(data => data.id);
-    this.receiptExportService.exportReceiptsById(receiptIds);
+  public exportSelectedReceipts(format: ExportFormat = ExportFormat.Csv): void {
+    this.receiptExportService.exportReceiptsById(this.selectedReceiptIds(), format);
   }
 }

@@ -35,7 +35,7 @@ abstract class UpsertReceiptProcessingSettingsCommand implements Built<UpsertRec
 
   @BuiltValueField(wireName: r'aiType')
   AiType get aiType;
-  // enum aiTypeEnum {  OPEN_AI_CUSTOM,  OPEN_AI,  GEMINI,  OLLAMA,  };
+  // enum aiTypeEnum {  OPEN_AI_CUSTOM,  OPEN_AI,  GEMINI,  OLLAMA,  LOCAL_RULES,  };
 
   /// URL for custom endpoints
   @BuiltValueField(wireName: r'url')

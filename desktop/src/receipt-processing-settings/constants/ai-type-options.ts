@@ -17,6 +17,10 @@ export const aiTypeOptions: FormOption[] = [
   {
     value: AiType.Ollama,
     displayValue: "Ollama",
+  },
+  {
+    value: AiType.LocalRules,
+    displayValue: "Local rules (no AI, offline)",
   }
 ];
 

@@ -42,6 +42,10 @@ export interface PagedDataDataInner {
      */
     amount: string;
     /**
+     * Tax amount captured on the receipt. Zero when the receipt has no tax or when it was not captured.
+     */
+    tax?: string;
+    /**
      * Categories associated to receipt
      */
     categories: Array<Category>;

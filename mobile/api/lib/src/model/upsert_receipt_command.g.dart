@@ -12,6 +12,8 @@ class _$UpsertReceiptCommand extends UpsertReceiptCommand {
   @override
   final String amount;
   @override
+  final String? tax;
+  @override
   final String date;
   @override
   final int groupId;
@@ -37,6 +39,7 @@ class _$UpsertReceiptCommand extends UpsertReceiptCommand {
   _$UpsertReceiptCommand._(
       {required this.name,
       required this.amount,
+      this.tax,
       required this.date,
       required this.groupId,
       required this.paidByUserId,
@@ -62,6 +65,7 @@ class _$UpsertReceiptCommand extends UpsertReceiptCommand {
     return other is UpsertReceiptCommand &&
         name == other.name &&
         amount == other.amount &&
+        tax == other.tax &&
         date == other.date &&
         groupId == other.groupId &&
         paidByUserId == other.paidByUserId &&
@@ -78,6 +82,7 @@ class _$UpsertReceiptCommand extends UpsertReceiptCommand {
     var _$hash = 0;
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, amount.hashCode);
+    _$hash = $jc(_$hash, tax.hashCode);
     _$hash = $jc(_$hash, date.hashCode);
     _$hash = $jc(_$hash, groupId.hashCode);
     _$hash = $jc(_$hash, paidByUserId.hashCode);
@@ -96,6 +101,7 @@ class _$UpsertReceiptCommand extends UpsertReceiptCommand {
     return (newBuiltValueToStringHelper(r'UpsertReceiptCommand')
           ..add('name', name)
           ..add('amount', amount)
+          ..add('tax', tax)
           ..add('date', date)
           ..add('groupId', groupId)
           ..add('paidByUserId', paidByUserId)
@@ -120,6 +126,10 @@ class UpsertReceiptCommandBuilder
   String? _amount;
   String? get amount => _$this._amount;
   set amount(String? amount) => _$this._amount = amount;
+
+  String? _tax;
+  String? get tax => _$this._tax;
+  set tax(String? tax) => _$this._tax = tax;
 
   String? _date;
   String? get date => _$this._date;
@@ -175,6 +185,7 @@ class UpsertReceiptCommandBuilder
     if ($v != null) {
       _name = $v.name;
       _amount = $v.amount;
+      _tax = $v.tax;
       _date = $v.date;
       _groupId = $v.groupId;
       _paidByUserId = $v.paidByUserId;
@@ -211,6 +222,7 @@ class UpsertReceiptCommandBuilder
                 name, r'UpsertReceiptCommand', 'name'),
             amount: BuiltValueNullFieldError.checkNotNull(
                 amount, r'UpsertReceiptCommand', 'amount'),
+            tax: tax,
             date: BuiltValueNullFieldError.checkNotNull(
                 date, r'UpsertReceiptCommand', 'date'),
             groupId: BuiltValueNullFieldError.checkNotNull(

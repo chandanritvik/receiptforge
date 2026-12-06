@@ -1,4 +1,4 @@
-// Package mcp exposes Receipt Wrangler as a remote Model Context Protocol
+// Package mcp exposes ReceiptForge as a remote Model Context Protocol
 // server over Streamable HTTP, so MCP clients such as Claude can read a user's
 // receipts, groups, categories, tags, and dashboards.
 //
@@ -44,7 +44,7 @@ const claimsKey = "claims"
 func NewHandler() http.Handler {
 	server := mcpsdk.NewServer(&mcpsdk.Implementation{
 		Name:    "receipt-wrangler",
-		Title:   "Receipt Wrangler",
+		Title:   "ReceiptForge",
 		Version: "1.0.0",
 	}, nil)
 

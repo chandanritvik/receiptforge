@@ -20,6 +20,7 @@ part 'upsert_receipt_command.g.dart';
 /// Properties:
 /// * [name] - Receipt name
 /// * [amount] - Receipt total amount
+/// * [tax] - Tax amount captured on the receipt
 /// * [date] - Receipt date
 /// * [groupId] - Group foreign key
 /// * [paidByUserId] - User paid foreign key
@@ -38,6 +39,10 @@ abstract class UpsertReceiptCommand implements Built<UpsertReceiptCommand, Upser
   /// Receipt total amount
   @BuiltValueField(wireName: r'amount')
   String get amount;
+
+  /// Tax amount captured on the receipt
+  @BuiltValueField(wireName: r'tax')
+  String? get tax;
 
   /// Receipt date
   @BuiltValueField(wireName: r'date')
@@ -108,6 +113,13 @@ class _$UpsertReceiptCommandSerializer implements PrimitiveSerializer<UpsertRece
       object.amount,
       specifiedType: const FullType(String),
     );
+    if (object.tax != null) {
+      yield r'tax';
+      yield serializers.serialize(
+        object.tax,
+        specifiedType: const FullType(String),
+      );
+    }
     yield r'date';
     yield serializers.serialize(
       object.date,
@@ -199,6 +211,13 @@ class _$UpsertReceiptCommandSerializer implements PrimitiveSerializer<UpsertRece
             specifiedType: const FullType(String),
           ) as String;
           result.amount = valueDes;
+          break;
+        case r'tax':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.tax = valueDes;
           break;
         case r'date':
           final valueDes = serializers.deserialize(

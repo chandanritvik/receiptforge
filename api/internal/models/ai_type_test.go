@@ -14,6 +14,7 @@ func TestAiClientType_Value(t *testing.T) {
 		OPEN_AI_NEW,
 		GEMINI_NEW,
 		OLLAMA,
+		LOCAL_RULES,
 	}
 	for _, v := range valid {
 		assertValuerValid(t, string(v), v, string(v))

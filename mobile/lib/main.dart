@@ -440,7 +440,7 @@ class _ReceiptWrangler extends State<ReceiptWrangler>
     return MaterialApp.router(
       color: Colors.white,
       debugShowCheckedModeBanner: false,
-      title: 'Receipt Wrangler',
+      title: 'ReceiptForge',
       theme: buildAppTheme(),
       routerConfig: _router,
       // Hosts an invisible repaint pump (see [nudgeFrames]) so the app can

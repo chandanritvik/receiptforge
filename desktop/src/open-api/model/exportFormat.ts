@@ -9,9 +9,12 @@
  */
 
 
-export type ExportFormat = 'CSV';
+export type ExportFormat = 'CSV' | 'QUICKBOOKS' | 'XERO' | 'GENERIC';
 
 export const ExportFormat = {
-    Csv: 'CSV' as ExportFormat
+    Csv: 'CSV' as ExportFormat,
+    Quickbooks: 'QUICKBOOKS' as ExportFormat,
+    Xero: 'XERO' as ExportFormat,
+    Generic: 'GENERIC' as ExportFormat
 };
 

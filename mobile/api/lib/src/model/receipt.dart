@@ -20,6 +20,7 @@ part 'receipt.g.dart';
 ///
 /// Properties:
 /// * [amount] - Receipt total amount
+/// * [tax] - Tax amount captured on the receipt. Zero when the receipt has no tax or when it was not captured.
 /// * [categories] - Categories associated to receipt
 /// * [comments] - Comments associated to receipt
 /// * [customFields] - Custom fields associated to receipt
@@ -45,6 +46,10 @@ abstract class Receipt implements Built<Receipt, ReceiptBuilder> {
   /// Receipt total amount
   @BuiltValueField(wireName: r'amount')
   String get amount;
+
+  /// Tax amount captured on the receipt. Zero when the receipt has no tax or when it was not captured.
+  @BuiltValueField(wireName: r'tax')
+  String? get tax;
 
   /// Categories associated to receipt
   @BuiltValueField(wireName: r'categories')
@@ -150,6 +155,13 @@ class _$ReceiptSerializer implements PrimitiveSerializer<Receipt> {
       object.amount,
       specifiedType: const FullType(String),
     );
+    if (object.tax != null) {
+      yield r'tax';
+      yield serializers.serialize(
+        object.tax,
+        specifiedType: const FullType(String),
+      );
+    }
     yield r'categories';
     yield serializers.serialize(
       object.categories,
@@ -297,6 +309,13 @@ class _$ReceiptSerializer implements PrimitiveSerializer<Receipt> {
             specifiedType: const FullType(String),
           ) as String;
           result.amount = valueDes;
+          break;
+        case r'tax':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.tax = valueDes;
           break;
         case r'categories':
           final valueDes = serializers.deserialize(

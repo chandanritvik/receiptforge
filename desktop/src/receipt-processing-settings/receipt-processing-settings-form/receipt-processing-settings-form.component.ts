@@ -140,6 +140,7 @@ export class ReceiptProcessingSettingsFormComponent extends BaseFormComponent im
     this.form.get("aiType")?.valueChanges
       .pipe(
         takeUntilDestroyed(this.destroyRef),
+        startWith(this.form.get("aiType")?.value),
         tap((type: AiType) => {
           switch (type) {
             case AiType.Gemini:
@@ -152,13 +153,34 @@ export class ReceiptProcessingSettingsFormComponent extends BaseFormComponent im
             case AiType.Ollama:
               this.updateOllamaForm();
               break;
+            case AiType.LocalRules:
+              this.updateLocalRulesForm();
+              break;
+            default:
+              this.form.get("promptId")?.setValidators(Validators.required);
+              this.form.get("promptId")?.updateValueAndValidity();
+              break;
           }
         })
       )
       .subscribe();
   }
 
+  private updateLocalRulesForm(): void {
+    // Local rules extraction is deterministic: it needs an OCR engine but no
+    // prompt, API key, URL, model, vision model, or JSON-format flag.
+    ["promptId", "key", "url", "model", "enforceJsonResponseFormat"].forEach((field: string) => {
+      this.form.get(field)?.clearValidators();
+      this.form.get(field)?.setErrors(null);
+      this.form.get(field)?.updateValueAndValidity();
+    });
+    this.form.get("isVisionModel")?.setValue(false);
+    this.form.get("promptId")?.setValue(0);
+  }
+
   private updateOpenAiGeminiForm(): void {
+    this.form.get("promptId")?.setValidators(Validators.required);
+    this.form.get("promptId")?.updateValueAndValidity();
     this.openAiCustomSpecificFields.forEach((field: string) => {
       this.form.get(field)?.setValidators(null);
       this.form.get(field)?.setErrors(null);
@@ -175,6 +197,8 @@ export class ReceiptProcessingSettingsFormComponent extends BaseFormComponent im
   }
 
   private updateOpenAiCustomForm(): void {
+    this.form.get("promptId")?.setValidators(Validators.required);
+    this.form.get("promptId")?.updateValueAndValidity();
     this.openAiGeminiSpecificFields.forEach((field: string) => {
       this.form.get(field)?.setValidators(null);
       this.form.get(field)?.setErrors(null);
@@ -184,6 +208,8 @@ export class ReceiptProcessingSettingsFormComponent extends BaseFormComponent im
   }
 
   private updateOllamaForm(): void {
+    this.form.get("promptId")?.setValidators(Validators.required);
+    this.form.get("promptId")?.updateValueAndValidity();
     this.ollamaSpecificFields.forEach((field: string) => {
       this.form.get(field)?.setValidators(null);
       this.form.get(field)?.setErrors(null);

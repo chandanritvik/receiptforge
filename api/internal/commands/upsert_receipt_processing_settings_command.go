@@ -9,16 +9,16 @@ import (
 )
 
 type UpsertReceiptProcessingSettingsCommand struct {
-	Name          string              `json:"name"`
-	Description   string              `json:"description"`
-	AiType        models.AiClientType `json:"aiType"`
-	Url           string              `json:"url"`
-	Key           string              `json:"key"`
-	Model         string              `json:"model"`
+	Name                      string              `json:"name"`
+	Description               string              `json:"description"`
+	AiType                    models.AiClientType `json:"aiType"`
+	Url                       string              `json:"url"`
+	Key                       string              `json:"key"`
+	Model                     string              `json:"model"`
 	IsVisionModel             bool                `json:"isVisionModel"`
 	EnforceJsonResponseFormat bool                `json:"enforceJsonResponseFormat"`
 	OcrEngine                 models.OcrEngine    `json:"ocrEngine"`
-	PromptId      uint                `json:"promptId"`
+	PromptId                  uint                `json:"promptId"`
 }
 
 func (command *UpsertReceiptProcessingSettingsCommand) LoadDataFromRequest(w http.ResponseWriter, r *http.Request) error {
@@ -50,12 +50,19 @@ func (command *UpsertReceiptProcessingSettingsCommand) Validate(updateKey bool) 
 		return vErrs
 	}
 
-	if command.PromptId < 1 {
+	// Local rules extraction is deterministic and does not use a prompt or a
+	// model, so a prompt id is optional for that provider only.
+	if command.PromptId < 1 && command.AiType != models.LOCAL_RULES {
 		errors["promptId"] = "promptId must be greater than 0"
 	}
 
 	if len(command.AiType) == 0 {
 		errors["type"] = "type is required"
+		return vErrs
+	}
+
+	if command.AiType == models.LOCAL_RULES {
+		// No URL, key or model is needed. OCR engine is already required above.
 		return vErrs
 	}
 

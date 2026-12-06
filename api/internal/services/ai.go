@@ -52,6 +52,16 @@ func (service *AiService) CreateChatCompletion(options structs.AiChatCompletionO
 	case models.GEMINI_NEW:
 		client = ai.NewGeminiClient(options, service.ReceiptProcessingSettings)
 
+	case models.LOCAL_RULES:
+		// The processing service intercepts LOCAL_RULES before it reaches the
+		// chat-completion path. Reaching here means a caller asked for a chat
+		// completion that this provider does not have.
+		endedAt := time.Now()
+		systemTask.Status = models.SYSTEM_TASK_FAILED
+		systemTask.ResultDescription = "LOCAL_RULES extraction is deterministic and has no chat-completion endpoint"
+		systemTask.EndedAt = &endedAt
+		return "", systemTask, fmt.Errorf("LOCAL_RULES does not use chat completions")
+
 	default:
 		return "", systemTask, fmt.Errorf("invalid ai type: %s", service.ReceiptProcessingSettings.AiType)
 	}
@@ -76,6 +86,30 @@ func (service *AiService) CreateChatCompletion(options structs.AiChatCompletionO
 }
 
 func (service *AiService) CheckConnectivity(ranByUserId uint, decryptKey bool) (models.SystemTask, error) {
+	if service.ReceiptProcessingSettings.AiType == models.LOCAL_RULES {
+		startedAt := time.Now()
+		endedAt := startedAt
+		systemTaskCommand := commands.UpsertSystemTaskCommand{
+			Type:        models.RECEIPT_PROCESSING_SETTINGS_CONNECTIVITY_CHECK,
+			Status:      models.SYSTEM_TASK_SUCCEEDED,
+			RanByUserId: &ranByUserId,
+			StartedAt:   startedAt,
+			EndedAt:     &endedAt,
+			ResultDescription: "Local rules extraction is ready. It runs entirely on this server and needs " +
+				"no API key, network access, or model download.",
+		}
+
+		if service.ReceiptProcessingSettings.ID > 0 {
+			systemTaskCommand.AssociatedEntityId = service.ReceiptProcessingSettings.ID
+			systemTaskCommand.AssociatedEntityType = models.RECEIPT_PROCESSING_SETTINGS
+
+			systemTaskRepository := repositories.NewSystemTaskRepository(nil)
+			return systemTaskRepository.CreateSystemTask(systemTaskCommand)
+		}
+
+		return models.SystemTask{Status: systemTaskCommand.Status}, nil
+	}
+
 	messages := []structs.AiClientMessage{
 		{
 			Role:    "user",

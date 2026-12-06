@@ -10,6 +10,7 @@ type Receipt struct {
 	BaseModel
 	Name         string             `gorm:"not null" json:"name"`
 	Amount       decimal.Decimal    `gorm:"type:decimal(10,2);not null" json:"amount"`
+	Tax          decimal.Decimal    `gorm:"type:decimal(10,2);not null;default:0" json:"tax"`
 	Date         time.Time          `gorm:"not null" json:"date"`
 	ResolvedDate *time.Time         `json:"resolvedDate"`
 	PaidByUserID uint               `json:"paidByUserId"`

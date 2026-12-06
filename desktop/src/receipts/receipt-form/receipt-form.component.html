@@ -55,6 +55,14 @@
                 ></app-checkbox>
               }
             </div>
+            <app-input
+              class="w-100"
+              label="Tax (optional)"
+              type="text"
+              [isCurrency]="true"
+              [inputFormControl]="form | formGet : 'tax'"
+              [readonly]="mode() | inputReadonly"
+            ></app-input>
             @if (!this.selectedGroup()?.groupReceiptSettings?.hideReceiptCategories) {
               <app-category-autocomplete
                 class="w-100"

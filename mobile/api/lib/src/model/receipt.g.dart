@@ -10,6 +10,8 @@ class _$Receipt extends Receipt {
   @override
   final String amount;
   @override
+  final String? tax;
+  @override
   final BuiltList<Category> categories;
   @override
   final BuiltList<Comment> comments;
@@ -55,6 +57,7 @@ class _$Receipt extends Receipt {
 
   _$Receipt._(
       {required this.amount,
+      this.tax,
       required this.categories,
       required this.comments,
       required this.customFields,
@@ -88,6 +91,7 @@ class _$Receipt extends Receipt {
     if (identical(other, this)) return true;
     return other is Receipt &&
         amount == other.amount &&
+        tax == other.tax &&
         categories == other.categories &&
         comments == other.comments &&
         customFields == other.customFields &&
@@ -114,6 +118,7 @@ class _$Receipt extends Receipt {
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, amount.hashCode);
+    _$hash = $jc(_$hash, tax.hashCode);
     _$hash = $jc(_$hash, categories.hashCode);
     _$hash = $jc(_$hash, comments.hashCode);
     _$hash = $jc(_$hash, customFields.hashCode);
@@ -142,6 +147,7 @@ class _$Receipt extends Receipt {
   String toString() {
     return (newBuiltValueToStringHelper(r'Receipt')
           ..add('amount', amount)
+          ..add('tax', tax)
           ..add('categories', categories)
           ..add('comments', comments)
           ..add('customFields', customFields)
@@ -172,6 +178,10 @@ class ReceiptBuilder implements Builder<Receipt, ReceiptBuilder> {
   String? _amount;
   String? get amount => _$this._amount;
   set amount(String? amount) => _$this._amount = amount;
+
+  String? _tax;
+  String? get tax => _$this._tax;
+  set tax(String? tax) => _$this._tax = tax;
 
   ListBuilder<Category>? _categories;
   ListBuilder<Category> get categories =>
@@ -271,6 +281,7 @@ class ReceiptBuilder implements Builder<Receipt, ReceiptBuilder> {
     final $v = _$v;
     if ($v != null) {
       _amount = $v.amount;
+      _tax = $v.tax;
       _categories = $v.categories.toBuilder();
       _comments = $v.comments.toBuilder();
       _customFields = $v.customFields.toBuilder();
@@ -316,6 +327,7 @@ class ReceiptBuilder implements Builder<Receipt, ReceiptBuilder> {
           _$Receipt._(
             amount: BuiltValueNullFieldError.checkNotNull(
                 amount, r'Receipt', 'amount'),
+            tax: tax,
             categories: categories.build(),
             comments: comments.build(),
             customFields: customFields.build(),

@@ -14,10 +14,15 @@ export class ReceiptExportService {
     private exportService: ExportService,
   ) { }
 
-  public exportReceiptsFromFilter(groupId: string, filter: ReceiptPagedRequestCommand): void {
+  public exportReceiptsFromFilter(
+    groupId: string,
+    filter: ReceiptPagedRequestCommand,
+    format: ExportFormat = ExportFormat.Csv,
+    currency: string = "USD"
+  ): void {
     const groupIdInt = Number.parseInt(groupId);
     this.exportService.exportReceiptsForGroup(
-      ExportFormat.Csv,
+      format,
       groupIdInt,
       {
         ...filter,
@@ -25,25 +30,43 @@ export class ReceiptExportService {
         filter: toDateWireFilter(filter.filter, RECEIPT_DATE_FILTER_KEYS),
         page: 1,
         pageSize: -1,
-      }
+      },
+      currency
     )
       .pipe(
         take(1),
         tap((blob) => {
-          downloadFile(blob, "data.zip");
+          downloadFile(blob, this.filename(format));
         })
       )
       .subscribe();
   }
 
-  public exportReceiptsById(receiptIds: number[]): void {
-    this.exportService.exportReceiptsById(ExportFormat.Csv, receiptIds)
+  public exportReceiptsById(
+    receiptIds: number[],
+    format: ExportFormat = ExportFormat.Csv,
+    currency: string = "USD"
+  ): void {
+    this.exportService.exportReceiptsById(format, currency, receiptIds)
       .pipe(
         take(1),
         tap((blob) => {
-          downloadFile(blob, "data.zip");
+          downloadFile(blob, this.filename(format));
         })
       )
       .subscribe();
+  }
+
+  private filename(format: ExportFormat): string {
+    switch (format) {
+      case ExportFormat.Quickbooks:
+        return "receiptforge-quickbooks.csv";
+      case ExportFormat.Xero:
+        return "receiptforge-xero.csv";
+      case ExportFormat.Generic:
+        return "receiptforge-journal.csv";
+      default:
+        return "data.zip";
+    }
   }
 }

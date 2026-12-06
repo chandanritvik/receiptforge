@@ -34,15 +34,15 @@ export class AboutComponent {
   public links: Link[] = [
     {
       label: "Documentation",
-      url: "https://receiptwrangler.io"
+      url: "https://github.com/chandanritvik/receiptforge#readme"
     },
     {
       label: "Source Code",
-      url: "https://github.com/Receipt-Wrangler"
+      url: "https://github.com/chandanritvik/receiptforge"
     },
     {
-      label: "Reddit",
-      url: "https://reddit.com/r/receiptwrangler"
+      label: "Upstream project",
+      url: "https://github.com/Receipt-Wrangler/receipt-wrangler"
     }
   ];
 

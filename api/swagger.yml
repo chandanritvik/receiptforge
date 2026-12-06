@@ -901,7 +901,8 @@ paths:
       summary: Exports receipts
       description:
         This will export all receipts that belong to a group based on a filter [SYSTEM
-        USER]
+        USER]. Use format CSV for the original zip archive, or QUICKBOOKS, XERO or
+        GENERIC for an accounting-ready CSV.
       requestBody:
         required: true
         content:
@@ -914,6 +915,12 @@ paths:
           schema:
             $ref: "#/components/schemas/ExportFormat"
           required: true
+        - in: query
+          name: currency
+          description: ISO 4217 code written to accounting formats that have a currency column. Defaults to USD.
+          schema:
+            type: string
+            default: USD
         - in: path
           name: groupId
           schema:
@@ -940,13 +947,20 @@ paths:
         - Export
       summary: Exports receipts
       description:
-        This will export individual receipts [SYSTEM USER]
+        This will export individual receipts [SYSTEM USER]. Use format CSV for the
+        original zip archive, or QUICKBOOKS, XERO or GENERIC for an accounting-ready CSV.
       parameters:
         - in: query
           name: format
           schema:
             $ref: "#/components/schemas/ExportFormat"
           required: true
+        - in: query
+          name: currency
+          description: ISO 4217 code written to accounting formats that have a currency column. Defaults to USD.
+          schema:
+            type: string
+            default: USD
         - in: query
           name: receiptIds
           schema:
@@ -4590,6 +4604,7 @@ components:
         - "OPEN_AI"
         - "GEMINI"
         - "OLLAMA"
+        - "LOCAL_RULES"
     OcrEngine:
       type: string
       enum:
@@ -4665,6 +4680,9 @@ components:
       type: string
       enum:
         - "CSV"
+        - "QUICKBOOKS"
+        - "XERO"
+        - "GENERIC"
     CustomFieldType:
       type: string
       enum:
@@ -5169,6 +5187,9 @@ components:
         amount:
           type: string
           description: Receipt total amount
+        tax:
+          type: string
+          description: Tax amount captured on the receipt. Zero when the receipt has no tax or when it was not captured.
         categories:
           type: array
           description: Categories associated to receipt
@@ -6995,6 +7016,9 @@ components:
         amount:
           type: string
           description: Receipt total amount
+        tax:
+          type: string
+          description: Tax amount captured on the receipt
         date:
           type: string
           description: Receipt date

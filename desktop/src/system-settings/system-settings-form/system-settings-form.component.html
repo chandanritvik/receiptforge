@@ -161,7 +161,7 @@
     <p class="text-muted mb-3">
       How long a signed-in user can be away before they have to log in again. Sessions renew
       themselves while the app is in use, so this is an inactivity window rather than a hard limit —
-      someone who uses Receipt Wrangler regularly is never signed out. Lower it for a tighter
+      someone who uses ReceiptForge regularly is never signed out. Lower it for a tighter
       security posture, raise it so people stay signed in longer. Maximum 720 hours (30 days).
     </p>
     <div class="d-flex gap-3 mb-3 duration-row">
@@ -184,8 +184,8 @@
     headerText="Cookies"
   >
     <p class="text-muted mb-3">
-      Marks every cookie Receipt Wrangler sets as Secure, so browsers only send them over HTTPS.
-      Recommended for any install served over HTTPS. Leave this off if Receipt Wrangler is reached over
+      Marks every cookie ReceiptForge sets as Secure, so browsers only send them over HTTPS.
+      Recommended for any install served over HTTPS. Leave this off if ReceiptForge is reached over
       plain HTTP, such as a LAN or bare IP address: browsers refuse Secure cookies there, so nobody
       would be able to log in.
     </p>
@@ -202,7 +202,7 @@
         data-testid="secure-cookies-http-warning"
       >
         This page was loaded over HTTP. If you save with secure cookies on, browsers will drop the
-        login cookies on HTTP connections: you will be signed out, and nobody reaching Receipt Wrangler
+        login cookies on HTTP connections: you will be signed out, and nobody reaching ReceiptForge
         over HTTP will be able to log back in until it is turned off again.
       </div>
     }
@@ -213,7 +213,7 @@
     <p class="text-muted mb-3">
       The externally reachable address of this server. Used to build the redirect
       URI that each OIDC identity provider must be configured with, so it has to
-      match how users actually reach Receipt Wrangler.
+      match how users actually reach ReceiptForge.
     </p>
     <app-input
       label="Server Public URL"
@@ -252,7 +252,7 @@
     headerText="MCP Server"
   >
     <p class="text-muted mb-3">
-      Exposes Receipt Wrangler as an OAuth 2.1-protected MCP server so clients such as Claude can be
+      Exposes ReceiptForge as an OAuth 2.1-protected MCP server so clients such as Claude can be
       connected as a custom connector and read your data (read-only). Toggling this starts or stops the
       server live, no restart required.
     </p>
@@ -296,7 +296,7 @@
     headerText="Mobile App Setup"
   >
     <p class="text-muted mb-3">
-      Shows a QR code on the login page that opens the Receipt Wrangler mobile app and pre-fills the
+      Shows a QR code on the login page that opens the ReceiptForge mobile app and pre-fills the
       server URL below, so users can connect their phone without typing it. Leave this off to hide the
       QR code.
     </p>

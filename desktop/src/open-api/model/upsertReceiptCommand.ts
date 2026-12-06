@@ -25,6 +25,10 @@ export interface UpsertReceiptCommand {
      */
     amount: string;
     /**
+     * Tax amount captured on the receipt
+     */
+    tax?: string;
+    /**
      * Receipt date
      */
     date: string;

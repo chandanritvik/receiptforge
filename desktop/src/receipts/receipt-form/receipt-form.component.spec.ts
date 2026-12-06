@@ -108,6 +108,7 @@ describe("ReceiptFormComponent", () => {
       expect(component.form.value).toEqual({
         name: "",
         amount: "",
+        tax: "0",
         categories: [],
         tags: [],
         date: mockedDate,

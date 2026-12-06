@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **String** | Receipt name | 
 **amount** | **String** | Receipt total amount | 
+**tax** | **String** | Tax amount captured on the receipt | [optional] 
 **date** | **String** | Receipt date | 
 **groupId** | **int** | Group foreign key | 
 **paidByUserId** | **int** | User paid foreign key | 

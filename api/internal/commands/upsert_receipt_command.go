@@ -14,6 +14,7 @@ import (
 type UpsertReceiptCommand struct {
 	Name            string                          `json:"name"`
 	Amount          decimal.Decimal                 `json:"amount"`
+	Tax             decimal.Decimal                 `json:"tax"`
 	Date            time.Time                       `json:"date"`
 	GroupId         uint                            `json:"groupId"`
 	PaidByUserID    uint                            `json:"paidByUserId"`

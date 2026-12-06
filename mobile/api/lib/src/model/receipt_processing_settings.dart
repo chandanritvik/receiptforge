@@ -43,7 +43,7 @@ abstract class ReceiptProcessingSettings implements BaseModel, Built<ReceiptProc
 
   @BuiltValueField(wireName: r'aiType')
   AiType? get aiType;
-  // enum aiTypeEnum {  OPEN_AI_CUSTOM,  OPEN_AI,  GEMINI,  OLLAMA,  };
+  // enum aiTypeEnum {  OPEN_AI_CUSTOM,  OPEN_AI,  GEMINI,  OLLAMA,  LOCAL_RULES,  };
 
   /// Prompt foreign key
   @BuiltValueField(wireName: r'promptId')

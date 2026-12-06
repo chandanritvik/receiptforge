@@ -7,6 +7,7 @@ import (
 	"gorm.io/gorm"
 	"os"
 	"receipt-wrangler/api/internal/commands"
+	"receipt-wrangler/api/internal/extraction"
 	"receipt-wrangler/api/internal/models"
 	"receipt-wrangler/api/internal/repositories"
 	"receipt-wrangler/api/internal/structs"
@@ -202,8 +203,17 @@ func (service ReceiptProcessingService) processImages(
 	encodedImages := []string{}
 	hasImage := len(imagePaths) > 0
 
+	// Local rules extraction always works from OCR text, never from a vision
+	// model, and defaults to Tesseract when no engine was configured.
+	if receiptProcessingSettings.AiType == models.LOCAL_RULES {
+		if receiptProcessingSettings.OcrEngine == nil || len(*receiptProcessingSettings.OcrEngine) == 0 {
+			tesseract := models.TESSERACT_NEW
+			receiptProcessingSettings.OcrEngine = &tesseract
+		}
+	}
+
 	if hasImage {
-		if receiptProcessingSettings.IsVisionModel {
+		if receiptProcessingSettings.IsVisionModel && receiptProcessingSettings.AiType != models.LOCAL_RULES {
 			for _, imagePath := range imagePaths {
 				encoded, err := service.encodeImageForAi(imagePath, receiptProcessingSettings)
 				if err != nil {
@@ -232,6 +242,10 @@ func (service ReceiptProcessingService) processImages(
 			}
 			ocrText = combinedText
 		}
+	}
+
+	if receiptProcessingSettings.AiType == models.LOCAL_RULES {
+		return service.applyLocalRules(result, ocrText, emailBody, bodySentAsImage, receiptProcessingSettings)
 	}
 
 	promptBody := emailBody
@@ -278,6 +292,74 @@ func (service ReceiptProcessingService) processImages(
 	}
 
 	result.Receipt = receipt
+	return result, nil
+}
+
+// applyLocalRules runs the deterministic, offline extraction pipeline. It is
+// the LOCAL_RULES counterpart to the prompt + chat-completion path: the OCR
+// text (and the email body, when one exists) is parsed directly, and no
+// network call is made.
+func (service ReceiptProcessingService) applyLocalRules(
+	result commands.ReceiptProcessingResult,
+	ocrText string,
+	emailBody string,
+	bodySentAsImage bool,
+	receiptProcessingSettings models.ReceiptProcessingSettings,
+) (commands.ReceiptProcessingResult, error) {
+	source := ocrText
+	if !bodySentAsImage && strings.TrimSpace(emailBody) != "" {
+		if strings.TrimSpace(source) == "" {
+			source = emailBody
+		} else {
+			source = source + "\n\n" + emailBody
+		}
+	}
+
+	startedAt := time.Now()
+	parsed := extraction.Extract(source, startedAt.In(repositories.GetAppLocation()))
+
+	receipt := commands.UpsertReceiptCommand{
+		Name:   parsed.Vendor,
+		Amount: parsed.Amount,
+		Tax:    parsed.Tax,
+		Date:   parsed.Date,
+	}
+
+	// The caller (quick scan, email ingest, magic fill) supplies group, paid-by
+	// and status. Only fall back for the fields this parser owns so a valid
+	// receipt command is always returned.
+	if strings.TrimSpace(receipt.Name) == "" {
+		receipt.Name = "Unknown vendor"
+	}
+	if receipt.Date.IsZero() {
+		now := startedAt.In(repositories.GetAppLocation())
+		receipt.Date = time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+	}
+
+	rawBytes, err := json.Marshal(receipt)
+	if err != nil {
+		return result, err
+	}
+	raw := string(rawBytes)
+
+	description := "Local rules extraction (no AI, no network): " + raw
+	if len(parsed.Warnings) > 0 {
+		description += "; warnings: " + strings.Join(parsed.Warnings, ", ")
+	}
+
+	endedAt := time.Now()
+	result.Receipt = receipt
+	result.RawResponse = raw
+	result.ChatCompletionSystemTaskCommand = commands.UpsertSystemTaskCommand{
+		Type:                 models.CHAT_COMPLETION,
+		Status:               models.SYSTEM_TASK_SUCCEEDED,
+		AssociatedEntityType: models.RECEIPT_PROCESSING_SETTINGS,
+		AssociatedEntityId:   receiptProcessingSettings.ID,
+		StartedAt:            startedAt,
+		EndedAt:              &endedAt,
+		ResultDescription:    description,
+	}
+
 	return result, nil
 }
 

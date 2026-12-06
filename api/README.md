@@ -1,23 +1,27 @@
-[![Build](https://github.com/Noah231515/receipt-wrangler-api/actions/workflows/docker-image.yml/badge.svg)](https://github.com/Noah231515/receipt-wrangler-api/actions/workflows/docker-image.yml) [![codecov](https://codecov.io/gh/Receipt-Wrangler/receipt-wrangler-api/graph/badge.svg?token=EUQMLBEKPK)](https://codecov.io/gh/Receipt-Wrangler/receipt-wrangler-api)
-# Receipt Wrangler API
+# ReceiptForge API
+
+The Go API for ReceiptForge.
 
 ## Overview
 
-Receipt Wrangler helps users manage and split receipts with features including:
-- OCR-powered receipt scanning and processing
-- AI-assisted receipt data extraction
-- Email integration for automated receipt processing
-- Multi-user support with flexible group management
-- Receipt splitting and sharing capabilities
+- Receipt and invoice management with groups, categories, tags and splits
+- Tesseract/EasyOCR text extraction
+- **Local rules** extraction: deterministic vendor/amount/date/tax parsing with no AI API
+- Optional OpenAI, Gemini and Ollama providers
+- Email ingest, background jobs, reports, API keys and an MCP server
+- Accounting exports: QuickBooks Online, Xero and generic journal CSV
 
 ## Getting Started
 
-Visit our [official documentation](https://receiptwrangler.io) for comprehensive setup and configuration instructions.
+See the [repository README](../README.md) and [deployment guide](../docs/deployment.md).
 
 ## Development
 
-For development guidelines, configuration details, and API documentation, please refer to our [developer documentation](https://receiptwrangler.io/docs/category/development). Contributions welcome!
+```bash
+go test ./...
+go run . --env dev
+```
 
-## License
+On macOS, the OCR dependency needs Tesseract/Leptonica headers; see the deployment guide.
 
-This project is licensed under the AGPL-3.0 license - see the LICENSE file for details.
+The OpenAPI contract is `swagger.yml`. Regenerate clients with `./generate-client.sh desktop ../desktop/src/open-api` and `./generate-client.sh mobile ../mobile/api`.

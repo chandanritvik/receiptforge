@@ -96,16 +96,17 @@ export class ExportService {
 
     /**
      * Exports receipts
-     * This will export individual receipts [SYSTEM USER]
+     * This will export individual receipts [SYSTEM USER]. Use format CSV for the original zip archive, or QUICKBOOKS, XERO or GENERIC for an accounting-ready CSV.
      * @param format 
+     * @param currency ISO 4217 code written to accounting formats that have a currency column. Defaults to USD.
      * @param receiptIds 
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public exportReceiptsById(format: ExportFormat, receiptIds?: Array<number>, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Blob>;
-    public exportReceiptsById(format: ExportFormat, receiptIds?: Array<number>, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Blob>>;
-    public exportReceiptsById(format: ExportFormat, receiptIds?: Array<number>, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Blob>>;
-    public exportReceiptsById(format: ExportFormat, receiptIds?: Array<number>, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+    public exportReceiptsById(format: ExportFormat, currency?: string, receiptIds?: Array<number>, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Blob>;
+    public exportReceiptsById(format: ExportFormat, currency?: string, receiptIds?: Array<number>, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Blob>>;
+    public exportReceiptsById(format: ExportFormat, currency?: string, receiptIds?: Array<number>, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Blob>>;
+    public exportReceiptsById(format: ExportFormat, currency?: string, receiptIds?: Array<number>, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (format === null || format === undefined) {
             throw new Error('Required parameter format was null or undefined when calling exportReceiptsById.');
         }
@@ -114,6 +115,10 @@ export class ExportService {
         if (format !== undefined && format !== null) {
           localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
             <any>format, 'format');
+        }
+        if (currency !== undefined && currency !== null) {
+          localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+            <any>currency, 'currency');
         }
         if (receiptIds) {
             receiptIds.forEach((element) => {
@@ -178,17 +183,18 @@ export class ExportService {
 
     /**
      * Exports receipts
-     * This will export all receipts that belong to a group based on a filter [SYSTEM USER]
+     * This will export all receipts that belong to a group based on a filter [SYSTEM USER]. Use format CSV for the original zip archive, or QUICKBOOKS, XERO or GENERIC for an accounting-ready CSV.
      * @param format 
      * @param groupId Get all receipts that belong to groupId
      * @param receiptPagedRequestCommand 
+     * @param currency ISO 4217 code written to accounting formats that have a currency column. Defaults to USD.
      * @param observe set whether or not to return the data Observable as the body, response or events. defaults to returning the body.
      * @param reportProgress flag to report request and response progress.
      */
-    public exportReceiptsForGroup(format: ExportFormat, groupId: number, receiptPagedRequestCommand: ReceiptPagedRequestCommand, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Blob>;
-    public exportReceiptsForGroup(format: ExportFormat, groupId: number, receiptPagedRequestCommand: ReceiptPagedRequestCommand, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Blob>>;
-    public exportReceiptsForGroup(format: ExportFormat, groupId: number, receiptPagedRequestCommand: ReceiptPagedRequestCommand, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Blob>>;
-    public exportReceiptsForGroup(format: ExportFormat, groupId: number, receiptPagedRequestCommand: ReceiptPagedRequestCommand, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
+    public exportReceiptsForGroup(format: ExportFormat, groupId: number, receiptPagedRequestCommand: ReceiptPagedRequestCommand, currency?: string, observe?: 'body', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<Blob>;
+    public exportReceiptsForGroup(format: ExportFormat, groupId: number, receiptPagedRequestCommand: ReceiptPagedRequestCommand, currency?: string, observe?: 'response', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpResponse<Blob>>;
+    public exportReceiptsForGroup(format: ExportFormat, groupId: number, receiptPagedRequestCommand: ReceiptPagedRequestCommand, currency?: string, observe?: 'events', reportProgress?: boolean, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<HttpEvent<Blob>>;
+    public exportReceiptsForGroup(format: ExportFormat, groupId: number, receiptPagedRequestCommand: ReceiptPagedRequestCommand, currency?: string, observe: any = 'body', reportProgress: boolean = false, options?: {httpHeaderAccept?: 'application/octet-stream' | 'application/json', context?: HttpContext, transferCache?: boolean}): Observable<any> {
         if (format === null || format === undefined) {
             throw new Error('Required parameter format was null or undefined when calling exportReceiptsForGroup.');
         }
@@ -203,6 +209,10 @@ export class ExportService {
         if (format !== undefined && format !== null) {
           localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
             <any>format, 'format');
+        }
+        if (currency !== undefined && currency !== null) {
+          localVarQueryParameters = this.addToHttpParams(localVarQueryParameters,
+            <any>currency, 'currency');
         }
 
         let localVarHeaders = this.defaultHeaders;

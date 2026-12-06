@@ -66,7 +66,7 @@ void main() {
           isA<OidcSignInException>().having(
             (e) => e.message,
             'message',
-            contains('No Receipt Wrangler account is linked'),
+            contains('No ReceiptForge account is linked'),
           ),
         ),
       );

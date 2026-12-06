@@ -41,6 +41,7 @@ part 'paged_data_data_inner.g.dart';
 ///
 /// Properties:
 /// * [amount] - Receipt total amount
+/// * [tax] - Tax amount captured on the receipt. Zero when the receipt has no tax or when it was not captured.
 /// * [categories] - Categories associated to receipt
 /// * [comments] - Comments associated to receipt
 /// * [customFields] - Custom fields associated to receipt

@@ -140,6 +140,33 @@
           <mat-icon>download</mat-icon>
           <span>Export all receipts</span>
         </button>
+        <div class="receipts-overflow-menu__label" role="presentation">
+          Export all for accounting
+        </div>
+        <button
+          mat-menu-item
+          data-testid="receipts-export-all-quickbooks"
+          (click)="exportAllReceipts(ExportFormat.Quickbooks)"
+        >
+          <mat-icon>table_view</mat-icon>
+          <span>QuickBooks Online (CSV)</span>
+        </button>
+        <button
+          mat-menu-item
+          data-testid="receipts-export-all-xero"
+          (click)="exportAllReceipts(ExportFormat.Xero)"
+        >
+          <mat-icon>table_view</mat-icon>
+          <span>Xero bills (CSV)</span>
+        </button>
+        <button
+          mat-menu-item
+          data-testid="receipts-export-all-journal"
+          (click)="exportAllReceipts(ExportFormat.Generic)"
+        >
+          <mat-icon>table_view</mat-icon>
+          <span>Generic journal (CSV)</span>
+        </button>
       }
 
       <button
@@ -174,6 +201,30 @@
         >
           <mat-icon>file_upload</mat-icon>
           <span>Export Selected Receipts</span>
+        </button>
+        <button
+          mat-menu-item
+          data-testid="receipts-export-selected-quickbooks"
+          (click)="exportSelectedReceipts(ExportFormat.Quickbooks)"
+        >
+          <mat-icon>table_view</mat-icon>
+          <span>Selected to QuickBooks (CSV)</span>
+        </button>
+        <button
+          mat-menu-item
+          data-testid="receipts-export-selected-xero"
+          (click)="exportSelectedReceipts(ExportFormat.Xero)"
+        >
+          <mat-icon>table_view</mat-icon>
+          <span>Selected to Xero (CSV)</span>
+        </button>
+        <button
+          mat-menu-item
+          data-testid="receipts-export-selected-journal"
+          (click)="exportSelectedReceipts(ExportFormat.Generic)"
+        >
+          <mat-icon>table_view</mat-icon>
+          <span>Selected to generic journal (CSV)</span>
         </button>
 
         @if (canEdit) {

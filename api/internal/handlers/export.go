@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"receipt-wrangler/api/internal/commands"
 	"receipt-wrangler/api/internal/constants"
+	"receipt-wrangler/api/internal/models"
 	"receipt-wrangler/api/internal/permissions"
 	"receipt-wrangler/api/internal/repositories"
 	"receipt-wrangler/api/internal/services"
@@ -78,17 +79,7 @@ func ExportAllReceiptsFromGroup(w http.ResponseWriter, r *http.Request) {
 				return http.StatusInternalServerError, stacktrace.WithStack(err)
 			}
 
-			receiptCsvService := services.NewReceiptCsvService()
-			zip, err := receiptCsvService.GetZippedCsvFiles(receipts)
-			if err != nil {
-				return http.StatusInternalServerError, stacktrace.WithStack(err)
-			}
-
-			w.Header().Set("Content-Disposition", "attachment; filename=data.zip")
-			w.WriteHeader(http.StatusOK)
-			w.Write(zip)
-
-			return 0, nil
+			return writeReceiptExport(w, r, receipts)
 		},
 	}
 
@@ -131,25 +122,56 @@ func ExportReceiptsById(w http.ResponseWriter, r *http.Request) {
 				return http.StatusInternalServerError, stacktrace.WithStack(err)
 			}
 
-			receiptCsvService := services.NewReceiptCsvService()
-			zip, err := receiptCsvService.GetZippedCsvFiles(receipts)
-			if err != nil {
-				return http.StatusInternalServerError, stacktrace.WithStack(err)
-			}
-
-			w.Header().Set("Content-Disposition", "attachment; filename=data.zip")
-			w.WriteHeader(http.StatusOK)
-			w.Write(zip)
-
-			return 0, nil
+			return writeReceiptExport(w, r, receipts)
 		},
 	}
 
 	HandleRequest(handler)
 }
 
+// writeReceiptExport writes either the legacy zip archive (format=CSV) or one
+// of the accounting CSV shapes. It returns the HTTP status needed by the
+// handler wrapper on error, and 0 once the response has been written.
+func writeReceiptExport(w http.ResponseWriter, r *http.Request, receipts []models.Receipt) (int, error) {
+	format, err := models.ParseExportFormat(r.URL.Query().Get("format"))
+	if err != nil {
+		return http.StatusBadRequest, stacktrace.WithStack(err)
+	}
+
+	if format.IsCSVArchive() {
+		receiptCsvService := services.NewReceiptCsvService()
+		zip, err := receiptCsvService.GetZippedCsvFiles(receipts)
+		if err != nil {
+			return http.StatusInternalServerError, stacktrace.WithStack(err)
+		}
+
+		w.Header().Set("Content-Disposition", "attachment; filename=data.zip")
+		w.WriteHeader(http.StatusOK)
+		w.Write(zip)
+
+		return 0, nil
+	}
+
+	accountingExportService := services.NewAccountingExportService()
+	data, filename, err := accountingExportService.Build(format, receipts, services.AccountingExportOptions{
+		Currency: r.URL.Query().Get("currency"),
+	})
+	if err != nil {
+		return http.StatusBadRequest, stacktrace.WithStack(err)
+	}
+
+	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
+	w.Header().Set("Content-Disposition", `attachment; filename="`+filename+`"`)
+	w.WriteHeader(http.StatusOK)
+	w.Write(data)
+
+	return 0, nil
+}
+
 func getExportReceiptAssociations() []string {
 	return []string{
+		"Categories",
+		"Tags",
 		"PaidByUser",
 		"ReceiptItems",
 		"ReceiptItems.Categories",
