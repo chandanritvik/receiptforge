@@ -1,0 +1,94 @@
+name: receiptforge
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-receiptforge}
+      POSTGRES_USER: ${POSTGRES_USER:-receiptforge}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-receiptforge}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-receiptforge} -d ${POSTGRES_DB:-receiptforge}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5s
+    security_opt:
+      - no-new-privileges:true
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+      args:
+        INSTALL_AI: ${INSTALL_AI:-0}
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-receiptforge}:${POSTGRES_PASSWORD:-receiptforge}@db:5432/${POSTGRES_DB:-receiptforge}
+      UPLOAD_DIR: /data/uploads
+      ENVIRONMENT: production
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
+      OCR_ENGINE: ${OCR_ENGINE:-auto}
+      DOCLING_MODE: ${DOCLING_MODE:-auto}
+      DATE_ORDER: ${DATE_ORDER:-auto}
+      DEFAULT_CURRENCY: ${DEFAULT_CURRENCY:-USD}
+      OLLAMA_ENABLED: ${OLLAMA_ENABLED:-false}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+      OLLAMA_TIMEOUT_SECONDS: ${OLLAMA_TIMEOUT_SECONDS:-120}
+    volumes:
+      - receipt_data:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    security_opt:
+      - no-new-privileges:true
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    restart: unless-stopped
+    environment:
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
+    ports:
+      - "${PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+
+  # Optional local LLM. Enable with:
+  #   docker compose --profile ollama up -d
+  #   docker compose exec ollama ollama pull llama3.2
+  # Then set OLLAMA_ENABLED=true in .env and restart the api service.
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  postgres_data:
+  receipt_data:
+  ollama_data:
